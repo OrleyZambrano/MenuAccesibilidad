@@ -1,0 +1,289 @@
+.rutas-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 2rem;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.section-header h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #1e293b;
+}
+
+.section-separator {
+  margin: 3rem 0 1.5rem 0;
+}
+
+.section-separator h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #1e293b;
+}
+
+.rutas-grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.ruta-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #2563eb;
+  transition: all 0.2s ease;
+}
+
+.ruta-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.ruta-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.ruta-header h4 {
+  margin: 0;
+  font-size: 1.125rem;
+  color: #1e293b;
+}
+
+.frecuencia-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.frecuencia-badge.diaria {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.frecuencia-badge.semanal {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.frecuencia-badge.ocasional {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.ruta-details {
+  margin-bottom: 1.5rem;
+}
+
+.ruta-points {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.point {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.point-icon {
+  font-size: 1rem;
+  width: 20px;
+  text-align: center;
+}
+
+.route-line {
+  width: 2px;
+  height: 20px;
+  background: #d1d5db;
+  margin-left: 10px;
+}
+
+.ruta-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: #f8fafc;
+  border-radius: 8px;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.stat-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.stat-value.savings {
+  color: #10b981;
+}
+
+.ruta-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ruta-actions .btn {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.performance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.performance-card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.performance-card h4 {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  color: #64748b;
+}
+
+.performance-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2563eb;
+  margin-bottom: 0.5rem;
+}
+
+.performance-detail {
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.rutas-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sidebar-section {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-section h4 {
+  margin: 0 0 1rem 0;
+  font-size: 1.1rem;
+  color: #1e293b;
+}
+
+.popular-routes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.popular-route {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.popular-route:last-child {
+  border-bottom: none;
+}
+
+.route-name {
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.route-users {
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.tips {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tip {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.tip-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.tip p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .rutas-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ruta-stats {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .ruta-actions {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .section-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .performance-grid {
+    grid-template-columns: 1fr;
+  }
+}

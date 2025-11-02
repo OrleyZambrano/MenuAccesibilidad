@@ -1,0 +1,560 @@
+/* Estilos para el componente MapaRutas con accesibilidad WCAG 2.1 AA */
+
+.mapa-rutas-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: var(--shadow-md);
+}
+
+/* Controles del mapa */
+.mapa-controles {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.controles-filtros {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.control-select {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 500;
+  min-width: 150px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.control-select:focus {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.3);
+  background: var(--bg);
+}
+
+.control-select:hover {
+  border-color: var(--primary-solid);
+  background: var(--primary-light);
+}
+
+.control-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  color: var(--text-light);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 44px; /* Tamaño mínimo táctil WCAG */
+}
+
+.control-button:focus {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.3);
+  background: var(--primary-light);
+  color: var(--primary-solid);
+}
+
+.control-button:hover:not(:disabled) {
+  border-color: var(--primary-solid);
+  background: var(--primary-light);
+  color: var(--primary-solid);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.control-button.active {
+  border-color: var(--primary-solid);
+  background: var(--primary);
+  color: var(--text-inverse);
+  box-shadow: var(--shadow-glow);
+}
+
+.control-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: var(--border-light);
+  color: var(--text-muted);
+}
+
+.button-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+/* Información del mapa */
+.mapa-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(248, 250, 252, 0.9);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-light);
+}
+
+.info-stats {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.stat {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.stat strong {
+  color: var(--primary-solid);
+  font-weight: 700;
+}
+
+.stat.selected-route {
+  color: var(--accent-warning-solid);
+  font-weight: 600;
+}
+
+.info-leyenda {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.leyenda-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.leyenda-color {
+  width: 20px;
+  height: 4px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.leyenda-color.optima {
+  background: #2563eb;
+}
+
+.leyenda-color.alternativa {
+  background: #10b981;
+}
+
+.leyenda-color.favorita {
+  background: #ff6b35;
+}
+
+.leyenda-sensor {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #10b981;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px #10b981;
+}
+
+/* Container del mapa */
+.mapa-container {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow-md);
+  background: var(--bg);
+}
+
+.mapa-container:focus-within {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.3), var(--shadow-lg);
+}
+
+/* Estilos para los iconos personalizados */
+.custom-marker-icon {
+  border: none !important;
+  background: transparent !important;
+}
+
+/* Popups del mapa */
+.leaflet-popup-content-wrapper {
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow-lg) !important;
+  border: 1px solid var(--border) !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  padding: 1rem !important;
+  font-family: inherit !important;
+  font-size: 0.9rem !important;
+  line-height: 1.5 !important;
+  color: var(--text) !important;
+}
+
+.ruta-popup h4,
+.sensor-popup h4 {
+  margin: 0 0 0.75rem 0;
+  color: var(--primary-solid);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.popup-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.popup-info p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+
+.popup-info strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.popup-descripcion {
+  margin-top: 0.75rem !important;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-light);
+  font-style: italic;
+  font-size: 0.8rem !important;
+  color: var(--text-muted) !important;
+}
+
+.favorita {
+  color: var(--accent-warning-solid) !important;
+  font-weight: 600 !important;
+}
+
+.estado-activo {
+  color: var(--accent-success-solid);
+  font-weight: 600;
+}
+
+.estado-mantenimiento {
+  color: var(--accent-warning-solid);
+  font-weight: 600;
+}
+
+.estado-inactivo {
+  color: var(--accent-danger-solid);
+  font-weight: 600;
+}
+
+/* Controles de accesibilidad */
+.mapa-accesibilidad {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1rem;
+  background: rgba(248, 250, 252, 0.9);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-light);
+  margin-top: 1rem;
+}
+
+.accesibilidad-instrucciones {
+  flex: 1;
+}
+
+.accesibilidad-instrucciones h4 {
+  margin: 0 0 0.75rem 0;
+  color: var(--primary-solid);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.accesibilidad-instrucciones ul {
+  margin: 0;
+  padding-left: 1.5rem;
+  list-style-type: disc;
+}
+
+.accesibilidad-instrucciones li {
+  margin-bottom: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  line-height: 1.4;
+}
+
+.accesibilidad-instrucciones kbd {
+  background: var(--border-light);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.125rem 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text);
+  font-family: 'Courier New', monospace;
+}
+
+.ruta-seleccionada-info {
+  flex: 1;
+  max-width: 300px;
+}
+
+.ruta-seleccionada-info h4 {
+  margin: 0 0 0.75rem 0;
+  color: var(--accent-warning-solid);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.ruta-detalles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ruta-detalles p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+
+.ruta-detalles strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Estilos responsive */
+@media (max-width: 768px) {
+  .mapa-rutas-container {
+    padding: 0.75rem;
+  }
+
+  .mapa-controles {
+    padding: 0.75rem;
+  }
+
+  .controles-filtros {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .control-select,
+  .control-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .info-stats {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .info-leyenda {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .mapa-accesibilidad {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .ruta-seleccionada-info {
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .mapa-rutas-container {
+    padding: 0.5rem;
+  }
+
+  .controles-filtros {
+    gap: 0.5rem;
+  }
+
+  .control-button {
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .mapa-info {
+    padding: 0.75rem;
+  }
+
+  .accesibilidad-instrucciones ul {
+    padding-left: 1rem;
+  }
+
+  .accesibilidad-instrucciones li {
+    font-size: 0.8rem;
+  }
+}
+
+/* Mejoras de contraste para modo alto contraste */
+@media (prefers-contrast: high) {
+  .control-select,
+  .control-button {
+    border-width: 3px;
+  }
+
+  .mapa-container {
+    border-width: 3px;
+  }
+
+  .leyenda-color {
+    height: 6px;
+    border: 1px solid var(--text);
+  }
+
+  .leyenda-sensor {
+    border-width: 3px;
+  }
+}
+
+/* Soporte para reducción de movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .control-button,
+  .control-select {
+    transition: none;
+  }
+
+  .control-button:hover {
+    transform: none;
+  }
+}
+
+/* Estilos para modo oscuro */
+@media (prefers-color-scheme: dark) {
+  .mapa-controles,
+  .mapa-info,
+  .mapa-accesibilidad {
+    background: rgba(30, 41, 59, 0.9);
+    border-color: rgba(148, 163, 184, 0.3);
+  }
+
+  .control-select,
+  .control-button {
+    background: rgba(15, 23, 42, 0.8);
+    border-color: rgba(148, 163, 184, 0.3);
+    color: var(--text-light);
+  }
+
+  .control-button:hover:not(:disabled) {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: rgba(59, 130, 246, 0.5);
+  }
+
+  .accesibilidad-instrucciones kbd {
+    background: rgba(148, 163, 184, 0.2);
+    border-color: rgba(148, 163, 184, 0.3);
+    color: var(--text-light);
+  }
+}
+
+/* Estilos específicos para Leaflet en modo oscuro */
+@media (prefers-color-scheme: dark) {
+  .leaflet-popup-content-wrapper {
+    background: rgba(30, 41, 59, 0.95) !important;
+    border-color: rgba(148, 163, 184, 0.3) !important;
+  }
+
+  .leaflet-popup-content {
+    color: #cbd5e0 !important;
+  }
+
+  .ruta-popup h4,
+  .sensor-popup h4 {
+    color: #60a5fa !important;
+  }
+
+  .popup-info strong {
+    color: #f8fafc !important;
+  }
+}
+
+/* Screen reader only class */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Enfoque de elementos interactivos dentro del mapa */
+.leaflet-container:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Estilos para marcadores personalizados */
+.custom-marker-icon svg {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* Animación para sensores activos */
+@keyframes sensor-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.leaflet-marker-icon[title*="activo"] {
+  animation: sensor-pulse 2s infinite ease-in-out;
+}
+
+/* Mejoras para tooltips accesibles */
+.leaflet-tooltip {
+  background: rgba(0, 0, 0, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: var(--radius) !important;
+  color: white !important;
+  font-size: 0.85rem !important;
+  padding: 0.5rem 0.75rem !important;
+  box-shadow: var(--shadow-md) !important;
+}

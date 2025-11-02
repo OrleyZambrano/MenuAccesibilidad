@@ -1,0 +1,680 @@
+/* Estilos del menú de accesibilidad - Cumple con WCAG 2.2 A, AA, AAA */
+
+/* Botón flotante */
+.accessibility-button {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #14199e 0%, #7b0e7b 50%, #508ec5 100%);
+  border: 4px solid #ffffff;
+  box-shadow: 0 12px 40px rgba(29, 46, 176, 0.5);
+  cursor: pointer;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: all 0.4s ease;
+}
+
+.accessibility-button:hover {
+  transform: scale(1.15) rotate(5deg);
+  box-shadow: 0 16px 50px rgba(217, 119, 6, 0.7);
+  background: linear-gradient(135deg, #b45309 0%, #d97706 50%, #f59e0b 100%);
+}
+
+.accessibility-button:active {
+  transform: scale(1.05);
+}
+
+/* Efecto de pulso para llamar la atención */
+.accessibility-pulse {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border-radius: 50%;
+  border: 3px solid rgba(217, 119, 6, 0.6);
+  animation: accessibility-pulse 2s infinite;
+}
+
+@keyframes accessibility-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* Focus visible para WCAG AAA */
+.accessibility-button:focus-visible {
+  outline: 4px solid #fbbf24;
+  outline-offset: 6px;
+}
+
+/* Icono más grande y con mejor contraste */
+.accessibility-button svg {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Panel de accesibilidad */
+.accessibility-panel {
+  position: fixed;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  width: 380px;
+  max-width: calc(100vw - 40px);
+  max-height: 90vh;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.25);
+  z-index: 10000;
+  overflow: hidden;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50%) translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+}
+
+/* Header del panel */
+.panel-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panel-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.close-button {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.close-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.close-button:focus-visible {
+  outline: 2px solid #ffd700;
+  outline-offset: 2px;
+}
+
+/* Contenido del panel */
+.panel-content {
+  padding: 20px;
+  overflow-y: auto;
+  max-height: calc(90vh - 80px);
+}
+
+/* Grupos de controles */
+.control-group {
+  margin-bottom: 24px;
+}
+
+.control-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #333;
+  font-size: 1rem;
+}
+
+/* Sliders accesibles */
+input[type="range"] {
+  width: 100%;
+  height: 8px;
+  border-radius: 4px;
+  background: #e0e0e0;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #667eea;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #667eea;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s;
+}
+
+input[type="range"]:hover::-webkit-slider-thumb,
+input[type="range"]:hover::-moz-range-thumb {
+  background: #764ba2;
+  transform: scale(1.2);
+}
+
+input[type="range"]:focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: #666;
+}
+
+/* Botones de toggle */
+.toggles-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.toggle-button {
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.toggle-button:hover {
+  border-color: #667eea;
+  background: #f8f9ff;
+}
+
+.toggle-button.active {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}
+
+.toggle-button:focus-visible {
+  outline: 3px solid #ffd700;
+  outline-offset: 2px;
+}
+
+.toggle-button .icon {
+  font-size: 1.5rem;
+}
+
+/* Botón de reset */
+.reset-button {
+  width: 100%;
+  padding: 12px;
+  background: #f44336;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 20px;
+}
+
+.reset-button:hover {
+  background: #d32f2f;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(244, 67, 54, 0.3);
+}
+
+.reset-button:focus-visible {
+  outline: 3px solid #ffd700;
+  outline-offset: 2px;
+}
+
+/* Información de atajos */
+.shortcuts-info {
+  background: #f5f5f5;
+  padding: 16px;
+  border-radius: 8px;
+  border-left: 4px solid #667eea;
+}
+
+.shortcuts-info h3 {
+  margin: 0 0 12px 0;
+  font-size: 1rem;
+  color: #333;
+}
+
+.shortcuts-info ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shortcuts-info li {
+  margin-bottom: 8px;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+kbd {
+  background: #333;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Clase para ocultar visualmente pero mantener accesible para lectores */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Modo de alto contraste */
+body.high-contrast {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+body.high-contrast main,
+body.high-contrast section,
+body.high-contrast footer,
+body.high-contrast header {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+body.high-contrast h1,
+body.high-contrast h2,
+body.high-contrast h3,
+body.high-contrast h4,
+body.high-contrast h5,
+body.high-contrast h6,
+body.high-contrast p,
+body.high-contrast li,
+body.high-contrast td,
+body.high-contrast th,
+body.high-contrast label {
+  color: #fff !important;
+  background: transparent !important;
+}
+
+body.high-contrast .card,
+body.high-contrast .features,
+body.high-contrast .links-demo {
+  background: #1a1a1a !important;
+  border-color: #fff !important;
+  color: #fff !important;
+}
+
+body.high-contrast a {
+  color: #ffff00 !important;
+  text-decoration: underline !important;
+  background: transparent !important;
+}
+
+body.high-contrast button:not(.accessibility-button):not(.close-button) {
+  background: #fff !important;
+  color: #000 !important;
+  border: 2px solid #fff !important;
+}
+
+body.high-contrast table {
+  background: #000 !important;
+  border: 2px solid #fff !important;
+}
+
+body.high-contrast thead {
+  background: #333 !important;
+  color: #fff !important;
+}
+
+body.high-contrast tbody tr {
+  background: #000 !important;
+}
+
+body.high-contrast tbody tr:hover {
+  background: #1a1a1a !important;
+}
+
+/* Asegurar que el menú de accesibilidad sea visible en alto contraste */
+body.high-contrast .accessibility-button {
+  background: linear-gradient(135d, #ffff00 0%, #fbbf24 100%) !important;
+  color: #000000 !important;
+  border: 4px solid #000000 !important;
+  box-shadow: 0 8px 32px rgba(255, 255, 255, 0.8) !important;
+}
+
+body.high-contrast .accessibility-pulse {
+  border-color: rgba(255, 255, 255, 0.8) !important;
+}
+
+body.high-contrast .accessibility-panel {
+  background: #1a1a1a !important;
+  border: 3px solid #fff !important;
+  color: #fff !important;
+}
+
+body.high-contrast .panel-header {
+  background: #000 !important;
+  color: #fff !important;
+  border-bottom: 2px solid #fff !important;
+}
+
+body.high-contrast .panel-content {
+  background: #1a1a1a !important;
+  color: #fff !important;
+}
+
+body.high-contrast .panel-content * {
+  color: #fff !important;
+}
+
+body.high-contrast .control-group label,
+body.high-contrast .panel-header h2,
+body.high-contrast .shortcuts-info h3,
+body.high-contrast .shortcuts-info li,
+body.high-contrast .toggle-button span,
+body.high-contrast .range-labels span {
+  color: #fff !important;
+}
+
+body.high-contrast .close-button {
+  background: transparent !important;
+  color: #fff !important;
+  border: 2px solid #fff !important;
+}
+
+body.high-contrast .toggle-button {
+  background: #000 !important;
+  color: #fff !important;
+  border: 2px solid #fff !important;
+}
+
+/* Forzar visibilidad de iconos y texto en botones NO activos */
+body.high-contrast .toggles-group .toggle-button .icon,
+body.high-contrast .toggles-group .toggle-button span.icon {
+  color: #fff !important;
+  opacity: 1 !important;
+  background: transparent !important;
+  display: inline-block !important;
+  visibility: visible !important;
+}
+
+body.high-contrast .toggles-group .toggle-button > span:not(.icon),
+body.high-contrast .toggles-group .toggle-button span:not(.icon),
+body.high-contrast .toggles-group .toggle-button .button-text {
+  color: #fff !important;
+  opacity: 1 !important;
+  background: transparent !important;
+  text-shadow: none !important;
+  filter: none !important;
+  display: inline-block !important;
+  visibility: visible !important;
+}
+
+body.high-contrast .toggle-button.active {
+  background: #fff !important;
+  color: #000 !important;
+  border: 2px solid #fff !important;
+}
+
+/* Forzar visibilidad de iconos y texto en botones ACTIVOS */
+body.high-contrast .toggles-group .toggle-button.active .icon,
+body.high-contrast .toggles-group .toggle-button.active span.icon {
+  color: #000 !important;
+  opacity: 1 !important;
+  background: transparent !important;
+  display: inline-block !important;
+  visibility: visible !important;
+}
+
+body.high-contrast .toggles-group .toggle-button.active > span:not(.icon),
+body.high-contrast .toggles-group .toggle-button.active span:not(.icon),
+body.high-contrast .toggles-group .toggle-button.active .button-text {
+  color: #000 !important;
+  opacity: 1 !important;
+  background: transparent !important;
+  text-shadow: none !important;
+  filter: none !important;
+  display: inline-block !important;
+  visibility: visible !important;
+}
+
+body.high-contrast .reset-button {
+  background: #fff !important;
+  color: #000 !important;
+  border: 2px solid #fff !important;
+}
+
+body.high-contrast .shortcuts-info {
+  background: #000 !important;
+  color: #fff !important;
+  border-left: 4px solid #fff !important;
+}
+
+body.high-contrast .shortcuts-info * {
+  color: #fff !important;
+}
+
+body.high-contrast kbd {
+  background: #fff !important;
+  color: #000 !important;
+  border: 1px solid #fff !important;
+}
+
+body.high-contrast input[type="range"] {
+  background: #333 !important;
+}
+
+body.high-contrast input[type="range"]::-webkit-slider-thumb {
+  background: #fff !important;
+}
+
+body.high-contrast input[type="range"]::-moz-range-thumb {
+  background: #fff !important;
+}
+
+/* Escala de grises */
+body.grayscale #root > *:not(.accessibility-button):not(.accessibility-panel) {
+  filter: grayscale(100%);
+}
+
+body.grayscale main,
+body.grayscale header,
+body.grayscale section,
+body.grayscale footer,
+body.grayscale .card,
+body.grayscale .features,
+body.grayscale .links-demo {
+  filter: grayscale(100%);
+}
+
+/* Asegurar que el menú de accesibilidad NUNCA tenga grayscale */
+.accessibility-button,
+.accessibility-panel,
+.accessibility-panel * {
+  filter: none !important;
+}
+
+/* Resaltado de enlaces */
+body.link-highlight a {
+  background: #ffff00 !important;
+  color: #000 !important;
+  padding: 2px 4px;
+  border-radius: 2px;
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+/* Variables CSS aplicadas globalmente */
+:root {
+  --line-height: 1.5;
+  --letter-spacing: 0px;
+}
+
+body * {
+  line-height: var(--line-height) !important;
+  letter-spacing: var(--letter-spacing) !important;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .accessibility-panel {
+    width: calc(100vw - 40px);
+    left: 20px;
+    right: 20px;
+  }
+
+  .toggles-group {
+    grid-template-columns: 1fr;
+  }
+
+  .accessibility-button {
+    bottom: 15px;
+    right: 15px;
+    width: 60px;
+    height: 60px;
+  }
+
+  .accessibility-button svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Mejoras para usuarios con movilidad reducida */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Asegurar contraste mínimo WCAG AAA (7:1) */
+.panel-content {
+  color: #1a1a1a;
+}
+
+.panel-content label,
+.panel-content .control-group label {
+  color: #1a1a1a;
+}
+
+/* Focus visible mejorado para navegación por teclado */
+*:focus-visible {
+  outline: 3px solid #ffd700;
+  outline-offset: 2px;
+}
+
+/* Asegurar que todos los elementos interactivos tengan suficiente área de clic (44x44px mínimo WCAG AAA) */
+button,
+input[type="range"] {
+  min-height: 44px;
+}
+
+.toggle-button {
+  min-height: 60px;
+}
+
+/* CRITICAL: Forzar visibilidad de texto en botones toggle con alto contraste */
+body.high-contrast .accessibility-panel .toggles-group button span {
+  opacity: 1 !important;
+  display: inline-block !important;
+  visibility: visible !important;
+}
+
+body.high-contrast
+  .accessibility-panel
+  .toggles-group
+  button.toggle-button:not(.active) {
+  color: #ffffff !important;
+}
+
+body.high-contrast
+  .accessibility-panel
+  .toggles-group
+  button.toggle-button:not(.active)
+  span {
+  color: #ffffff !important;
+}
+
+body.high-contrast
+  .accessibility-panel
+  .toggles-group
+  button.toggle-button.active {
+  color: #000000 !important;
+}
+
+body.high-contrast
+  .accessibility-panel
+  .toggles-group
+  button.toggle-button.active
+  span {
+  color: #000000 !important;
+}
+
+/* Regla específica para la clase button-text */
+body.high-contrast .toggle-button .button-text {
+  color: inherit !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: inline-block !important;
+}
